@@ -1,0 +1,92 @@
+
+[
+  {
+    "id": "1",
+    "title": "Module 1: Foundations of Python & Environment Setup",
+    "description": "Get started with the basics of Python and set up your data analysis environment.",
+    "resources": [
+      {
+        "type": "video",
+        "title": "Python for Beginners",
+        "url": "https://www.youtube.com/watch?v=eWRfhZUzrAc"
+      },
+      {
+        "type": "video",
+        "title": "Jupyter Notebook Tutorial",
+        "url": "https://www.youtube.com/watch?v=HW29067qVWk"
+      }
+    ],
+    "project": {
+      "title": "Project 1: Basic Data Exploration",
+      "notebook_path": "projects/Project_1_Basics.ipynb"
+    }
+  },
+  {
+    "id": "2",
+    "title": "Module 2: Data Manipulation with NumPy & Pandas",
+    "description": "Learn to manipulate and clean data efficiently using NumPy and Pandas.",
+    "resources": [
+      {
+        "type": "video",
+        "title": "NumPy Tutorial",
+        "url": "https://www.youtube.com/watch?v=QUT1VHiLmmI"
+      },
+      {
+        "type": "video",
+        "title": "Pandas Crash Course",
+        "url": "https://www.youtube.com/watch?v=vmEHCJofslg"
+      }
+    ],
+    "project": {
+      "title": "Project 2: Analyzing Sales Data",
+      "notebook_path": "projects/Project_2_Pandas.ipynb"
+    }
+  },
+  {
+    "id": "3",
+    "title": "Module 3: Data Visualization with Matplotlib & Seaborn",
+    "description": "Create compelling visualizations to understand and present your data.",
+    "resources": [
+      {
+        "type": "video",
+        "title": "Matplotlib Tutorial",
+        "url": "https://www.youtube.com/watch?v=3Qit6_k5_eA"
+      },
+      {
+        "type": "video",
+        "title": "Seaborn Tutorial",
+        "url": "https://www.youtube.com/watch?v=6GUyV6g_L8Y"
+      }
+    ],
+    "project": {
+      "title": "Project 3: Visualizing Stock Trends",
+      "notebook_path": "projects/Project_3_Visualization.ipynb"
+    }
+  },
+  {
+    "id": "4",
+    "title": "Module 4: Statistical Analysis & Hypothesis Testing",
+    "description": "Apply statistical methods to draw meaningful conclusions from your data.",
+    "resources": [
+      {
+        "type": "video",
+        "title": "Statistics for Data Science",
+        "url": "https://www.youtube.com/watch?v=V_kKpt9h6_4"
+      }
+    ],
+    "project": {
+      "title": "Project 4: A/B Testing Analysis",
+      "notebook_path": "projects/Project_4_Statistics.ipynb"
+    }
+  },
+  {
+    "id": "5",
+    "title": "Module 5: Capstone Project",
+    "description": "Combine all your skills to tackle a real-world data analysis problem.",
+    "resources": [],
+    "project": {
+      "title": "Capstone: World Development Indicators",
+      "notebook_path": "projects/Project_5_Capstone.ipynb"
+    }
+  }
+]
