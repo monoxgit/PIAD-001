@@ -14,12 +14,18 @@ export interface RoadmapProject {
   notebook_path: string;
 }
 
+export interface RoadmapBook {
+  title: string;
+  url: string;
+}
+
 export interface RoadmapModule {
   id: string;
   title: string;
   description: string;
   resources: RoadmapResource[];
   project: RoadmapProject;
+  books: RoadmapBook[];
 }
 
 export interface UserProgress {
@@ -38,10 +44,32 @@ const updateProgress = (topicId: string, completed: boolean) => {
     return axios.post(`${API_URL}/progress`, { topic_id: topicId, completed }, { headers: authHeader() });
 }
 
+const getAdminProgress = () => {
+  return axios.get<any[]>(`${API_URL}/admin/progress`, { headers: authHeader() });
+};
+
+// New functions for module management
+const getAllModules = () => {
+  return axios.get<RoadmapModule[]>(`${API_URL}/modules`, { headers: authHeader() });
+};
+
+const createModule = (module: RoadmapModule) => {
+  return axios.post<RoadmapModule>(`${API_URL}/modules`, module, { headers: authHeader() });
+};
+
+const deleteModule = (moduleId: string) => {
+  return axios.delete(`${API_URL}/modules/${moduleId}`, { headers: authHeader() });
+};
+
+
 const roadmapService = {
   getRoadmap,
   getProgress,
-  updateProgress
+  updateProgress,
+  getAdminProgress,
+  getAllModules, // Add new functions to the exported object
+  createModule,
+  deleteModule,
 };
 
 export default roadmapService;

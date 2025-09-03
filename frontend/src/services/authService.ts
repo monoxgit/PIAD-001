@@ -1,4 +1,5 @@
 import axios from 'axios';
+import authHeader from './authHeader';
 
 const API_URL = '/api'; // Using the proxy
 
@@ -21,9 +22,11 @@ const login = async (username: string, password: string) => {
   });
 
   if (response.data.access_token) {
-    localStorage.setItem('user', JSON.stringify(response.data));
+    localStorage.setItem('token', JSON.stringify(response.data));
+    // After login, get user details
+    const user = await getUser();
+    localStorage.setItem('user', JSON.stringify(user));
   }
-  return response.data;
 };
 
 const register = (username: string, password: string) => {
@@ -35,6 +38,7 @@ const register = (username: string, password: string) => {
 
 const logout = () => {
   localStorage.removeItem('user');
+  localStorage.removeItem('token');
 };
 
 const getCurrentUser = () => {
@@ -43,11 +47,17 @@ const getCurrentUser = () => {
   return null;
 };
 
+const getUser = async () => {
+    const response = await axios.get(`${API_URL}/users/me`, { headers: authHeader() });
+    return response.data;
+}
+
 const authService = {
   register,
   login,
   logout,
   getCurrentUser,
+  getUser,
 };
 
 export default authService;

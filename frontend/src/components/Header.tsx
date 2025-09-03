@@ -20,10 +20,10 @@ const Header: React.FC = () => {
             {user ? (
               <li className="nav-item dropdown">
                 <a className="nav-link dropdown-toggle" href="#!" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                  {/* We don't have the username yet, so we'll just say Hello */}
-                  Hello, User
+                  Hello, {user.username}
                 </a>
                 <ul className="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                  {user.role === 'admin' && <li><Link className="dropdown-item" to="/admin">Admin</Link></li>}
                   <li><button className="dropdown-item" onClick={handleLogout}>Logout</button></li>
                 </ul>
               </li>

@@ -13,8 +13,10 @@ const LoginPage: React.FC = () => {
     e.preventDefault();
     setError('');
     try {
-      await login(username, password);
-      navigate('/');
+      const user = await login(username, password);
+      if (user) {
+        navigate('/');
+      }
     } catch (err) {
       setError('Failed to log in. Please check your credentials.');
       console.error(err);
